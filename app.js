@@ -1,6 +1,10 @@
 const express = require('express');
 const session = require('express-session');
 const path = require('node:path');
+const pgSession = require('connect-pg-simple')(session);
+const { pool } = require('./db/pool.js');
+const passport = require('passport');
+require('./auth/passport.js');
 
 const app = express();
 
@@ -14,7 +18,14 @@ app.use(session({
     secret: process.env.SECRET,
     resave: false,
     saveUninitialized: false,
+    store: new pgSession({
+        pool: pool,
+        tableName: 'user_sessions',
+    }),
 }));
+
+app.use(passport.initialize());
+app.use(passport.session());
 
 app.get('/', (req, res) => {
     res.send('<h1>Members Only</h1>');
