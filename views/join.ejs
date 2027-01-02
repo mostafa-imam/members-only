@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Members Only | Become <%= locals.becoming %></title>
+  </head>
+  <body>
+    <%- include('./partials/nav.ejs') %>
+    <main>
+      <%- include('./partials/notify.ejs', {errors: locals.errors}) %>
+      <h1>Become <%= locals.becoming %></h1>
+      <% if (locals.join_membership) { %>
+        <form action="/membership" method="post">
+          <div>
+            <label for="membershipSecretPasscode">Enter the super secret passcode to become a member of our super secret club.</label>
+            <input type="text" id="membershipSecretPasscode" class="membershipSecretPasscode" name="membershipSecretPasscode" required>
+          </div>
+          <button type="submit">Become A Member</button>
+        </form>
+      <% } %>
+      <% if (locals.join_admin) { %>
+        <form action="/adminship" method="post">
+          <div>
+            <label for="adminshipSecretPasscode">Enter the even more secret passcode to become an admin and delete your messages.</label>
+            <input type="text" id="adminshipSecretPasscode" class="adminshipSecretPasscode" name="adminshipSecretPasscode" required>
+          </div>
+          <button type="submit">Become An Admin</button>
+        </form>
+      <% } %>
+    </main>
+    <%- include('./partials/footer.ejs') %>
+  </body>
+</html>
