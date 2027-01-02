@@ -1,0 +1,15 @@
+<ul>
+  <% if (locals.errors) { %>
+    <% errors.forEach((error)=> { %>
+      <li><%= error.msg %></li>
+    <% }) %>
+  <% } else { %>
+    <% if (Object.keys(locals.currentUser).length > 0 && !locals.currentUser.membership_status) { %>
+      <li><a href="/membership">Become a member</a> to see usernames.</li>
+    <% } %>
+      
+    <% if (Object.keys(locals.currentUser).length > 0 && locals.currentUser.membership_status && !locals.currentUser.admin_status) { %>
+      <li><a href="/adminship">Become an admin</a> to delete messages.</li>
+    <% } %>
+  <% } %>
+</ul>
