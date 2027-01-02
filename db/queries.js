@@ -34,7 +34,7 @@ async function getMessageById(id) {
 }
 
 async function getEveryMessageEver() {
-    const { rows } = await pool.query(`SELECT messages.id, messages.title, messages.content, messages.created_at, messages.user_id, users.username, users.first_name, users.last_name
+    const { rows } = await pool.query(`SELECT messages.id, messages.title, messages.content, messages.created_at, messages.user_id, users.username
         FROM messages
         JOIN users ON users.id=messages.user_id
         ORDER BY messages.created_at DESC;`);
@@ -42,7 +42,11 @@ async function getEveryMessageEver() {
 };
 
 async function getEveryMessageOfASpecificUserByUserId(id) {
-    const { rows } = await pool.query("SELECT * FROM messages WHERE user_id=$1;", [id]);
+    const { rows } = await pool.query(`SELECT messages.id, messages.title, messages.content, messages.created_at, messages.user_id, users.username
+        FROM messages
+        JOIN users ON users.id=messages.user_id
+        WHERE user_id=$1
+        ORDER BY messages.created_at DESC;`, [id]);
     return rows;
 }
 

@@ -1,0 +1,27 @@
+<div>
+  <div class="user-image"></div>
+  <div>
+    <div>
+      <div>
+        <% if(locals.currentUser.membership_status) { %>
+          <span>@<%= locals.message.username %></span> |
+          <span><%= locals.message.created_at.toLocaleDateString() %></span>
+        <% } else { %>
+          <span>@****</span> |
+          <span>****</span>
+        <% } %>
+      </div>
+      <div>
+        <h3><%= locals.message.title %></h3>
+        <p><%= locals.message.content %></p>
+      </div>
+    </div>
+    <div>
+        <% if (locals.currentUser.admin_status) { %>
+          <form action="/delete-message/<%= locals.message.id %>" method="post">
+            <button>Delete</button>
+          </form>
+        <% } %>
+    </div>
+  </div>
+</div>
