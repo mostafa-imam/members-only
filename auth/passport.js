@@ -8,12 +8,12 @@ passport.use(
         try {
             const user = await db.getUserByUsername(username);
             if (!user) {
-                return done(null, false, { message: "Incorrect username" });
+                return done(null, false, { message: "Invalid username or password" });
             }
 
             const result = await bcrypt.compare(password, user.password);
             if (!result) {
-                return done(null, false, { message: "Incorrect password" });
+                return done(null, false, { message: "Invalid username or password" });
             }
 
             return done(null, user);

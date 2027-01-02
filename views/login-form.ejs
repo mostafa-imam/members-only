@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Members Only | Login</title>
+  </head>
+  <body>
+    <%- include('./partials/nav.ejs') %>
+    <main>
+      <%- include('./partials/notify.ejs', {errors: locals.messages}) %>
+      <form action="/login" method="post">
+        <h2>Login</h2>
+        <div>
+          <label for="username">Username*</label>
+          <input
+            type="text"
+            id="username"
+            class="username"
+            name="username"
+            required
+          />
+        </div>
+
+        <div>
+          <label for="password">Password*</label>
+          <input
+            type="password"
+            id="password"
+            class="password"
+            name="password"
+            required
+          />
+        </div>
+        <button type="submit">Login</button>
+      </form>
+    </main>
+    <%- include('./partials/footer.ejs') %>
+  </body>
+</html>
