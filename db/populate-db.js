@@ -31,18 +31,6 @@ const sql = `
     CREATE INDEX IF NOT EXISTS "IDX_session_expire" ON "user_sessions" ("expire");
 
     CREATE INDEX IF NOT EXISTS messages_users_id_idx ON messages(user_id);
-
-    INSERT INTO users (first_name, last_name, username, password)
-                VALUES ('john', 'doe', 'johndoe', '123456');
-
-    INSERT INTO users (first_name, last_name, username, password)
-                VALUES ('jane', 'does', 'jahedoes', '123456');
-
-    INSERT INTO messages (title, content, user_id)
-                VALUES ('FIRST MESSAGE', 'Lorem ipsum or something', 1);
-
-    INSERT INTO messages (title, content, user_id)
-                VALUES ('SECOND MESSAGE', 'something or Lorem ipsum', 2);
 `;
 
 async function main() {

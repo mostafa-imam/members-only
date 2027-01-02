@@ -2,7 +2,7 @@
   "name": "members-only",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "app.js",
   "scripts": {
     "start": "node --env-file-if-exists=.env app.js",
     "watch": "node --watch --env-file-if-exists=.env app.js"
